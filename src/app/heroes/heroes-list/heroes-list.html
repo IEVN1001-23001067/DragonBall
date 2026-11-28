@@ -1,0 +1,59 @@
+<div class="card">
+  <div class="card-header">
+    <h4>Lista de Héroes - Dragon Ball</h4>
+  </div>
+  <div class="card-body">
+    <div class="row mb-3">
+      <div class="col-md-2">Filtrar por:</div>
+      <div class="col-md-4">
+        <input
+          [(ngModel)]="listfilter"
+          type="text"
+          class="form-control"
+          placeholder="Ingrese nombre del héroe"
+        />
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <div class="col-md-6">
+        <h3>Filtro: {{ listfilter }}</h3>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table *ngIf="heroes.length > 0" class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>
+              <button (click)="showImage()" class="btn btn-primary">
+                {{ muestraImage ? 'Oculta ' : 'Muestra ' }}Imagen
+              </button>
+            </th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Raza</th>
+            <th>Ki</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let heroe of heroes | heroesFilter : listfilter">
+            <td>
+              <img
+                *ngIf="muestraImage"
+                [src]="heroe.image"
+                [alt]="heroe.name"
+                [style.width.px]="imageWidth"
+                [style.margin.px]="imageMargin"
+              />
+            </td>
+            <td>{{ heroe.name | uppercase }}</td>
+            <td>{{ heroe.description }}</td>
+            <td>{{ heroe.race }}</td>
+            <td>{{ heroe.ki }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,19 @@
+import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { FormsModule } from '@angular/forms';
+import { provideHttpClient } from '@angular/common/http';
+
+import { App } from './app';
+import { HeroesList } from './heroes/heroes-list/heroes-list';
+import { HeroesFilterPipe } from './heroes/heroes-filter-pipe';
+
+@NgModule({
+  declarations: [App, HeroesList, HeroesFilterPipe],
+  imports: [BrowserModule, FormsModule],
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideHttpClient(),
+  ],
+  bootstrap: [App],
+})
+export class AppModule {}
